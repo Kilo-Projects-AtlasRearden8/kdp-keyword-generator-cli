@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kdp-keywords"
+version = "0.1.0"
+description = "Suggest KDP keywords and categories from a book premise using a local OpenAI-compatible endpoint (default Ollama)."
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+dependencies = []
+
+[project.scripts]
+kdp-keywords = "kdp_keywords.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
