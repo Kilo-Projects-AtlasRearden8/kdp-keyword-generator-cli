@@ -70,3 +70,18 @@ def test_cli_validation_warning(monkeypatch):
     code, out, err = run_cli(monkeypatch, ["premise"], text=text)
     assert code == 0
     assert "warning:" in err
+
+
+def test_cli_no_validate_suppresses_warnings(monkeypatch):
+    text = "KEYWORDS:\n" + "\n".join(f"- {'x' * 60}" for _ in range(8)) + "\nCATEGORIES:\n"
+    code, out, err = run_cli(monkeypatch, ["--no-validate", "premise"], text=text)
+    assert code == 0
+    assert "warning:" not in "".join(err)
+
+
+def test_cli_empty_suggestions(monkeypatch):
+    code, out, err = run_cli(monkeypatch, ["premise"], text="KEYWORDS:\nCATEGORIES:\n")
+    assert code == 0
+    assert "KEYWORDS:" in out
+    assert "CATEGORIES:" in out
+
